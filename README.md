@@ -113,6 +113,11 @@ Validated statically against FreshRSS 1.28.1: metadata and cascade, all 85
 colour variables, palette and derived mixes, WCAG contrast, and the RTL copy.
 Not tested on a live instance.
 
+## Licence
+
+AGPL-3.0-only. See [LICENSE](LICENSE). Includes upstream FreshRSS assets
+(`loader.gif` and a recoloured `FreshRSS-logo.svg`), also AGPL-3.0.
+
 ## Acknowledgements
 
 Includes upstream FreshRSS assets: `loader.gif` from `themes/Origine/` and a
