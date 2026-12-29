@@ -1,0 +1,253 @@
+@charset "UTF-8";
+
+/* ============================================================================
+ * shjim-jade for FreshRSS 1.28.x
+ *
+ * Overrides the colour custom properties of FreshRSS's base stylesheet
+ * (themes/base-theme/frss.css) and Origine (themes/Origine/origine.css), plus
+ * the few selectors in Origine that hard-code a colour or an icon filter and
+ * so cannot be reached through variables.
+ *
+ * Palette: the shjim-jade palette shared with the other shjim-jade themes
+ * (kitty, rofi, tmux, qutebrowser, nvim). One accent, one highlight:
+ *   bg #1b1b1b, fg #c2c2c2, surface #262626, border #323232,
+ *   highlight green #7fd88f with ink #0b0b0b text on it,
+ *   slate #536e88 (decorative / placeholders), dim #727399 (disabled),
+ *   gold #dbba55 (favourites / warnings), red #da4839 + bright #ff7b6a
+ *   (attention buttons / errors), pale #9fcef0, mint #b3f4f3 (pale and mint
+ *   are carried as aliases only; no FreshRSS role currently needs them).
+ *
+ * Derived values (the palette has no exact match for these roles):
+ *   --jade-muted       #7f909f  fg 40% into slate; unlike a 30% mix
+ *                               (#748799), this clears 4.5:1 on the raised
+ *                               #262626 surface as well as page #1b1b1b.
+ *   --jade-green-hover #90d29c  fg 25% into highlight green (hover fills).
+ *   --jade-green-active #6eb97b ink 15% into highlight green (pressed fills).
+ *   --jade-unread-bg / --jade-favorite-bg / *-hover and the alert/notification
+ *                               tints: 6-16% of the accent mixed into #1b1b1b,
+ *                               matching the tinted rows used elsewhere in
+ *                               the shjim-jade themes.
+ *   translucent values are 8-digit hex of a palette colour (alpha only).
+ *
+ * Loaded after Origine, so plain :root would lose to Origine's own
+ * :root.darkMode_auto block in dark mode; the combined selector below wins
+ * regardless of the user's darkMode setting (the theme is always dark).
+ * ========================================================================== */
+
+:root {
+	/* palette aliases - the only hex literals in this file */
+	--jade-bg: #1b1b1b;
+	--jade-fg: #c2c2c2;
+	--jade-surface: #262626;
+	--jade-border: #323232;
+	--jade-green: #7fd88f;
+	--jade-ink: #0b0b0b;
+	--jade-slate: #536e88;
+	--jade-dim: #727399;
+	--jade-pale: #9fcef0;
+	--jade-mint: #b3f4f3;
+	--jade-gold: #dbba55;
+	--jade-gold-bright: #fefdbc;
+	--jade-red: #da4839;
+	--jade-red-bright: #ff7b6a;
+
+	/* derived (see header) */
+	--jade-muted: #7f909f;
+	--jade-green-hover: #90d29c;
+	--jade-green-active: #6eb97b;
+	--jade-unread-bg: #212622;
+	--jade-unread-bg-hover: #252e27;
+	--jade-favorite-bg: #27251e;
+	--jade-favorite-bg-hover: #2e2b21;
+	--jade-warn-bg: #363123;
+	--jade-success-bg: #29352b;
+	--jade-error-bg: #3a2220;
+}
+
+:root,
+:root.darkMode_auto {
+	/* --- Origine: surfaces ------------------------------------------------- */
+	--background-color-light-gradient1: var(--jade-surface);
+	--background-color-light-gradient2: var(--jade-surface);
+	--background-color-light: var(--jade-bg);
+	--background-color-light-shadowed: var(--jade-surface);
+	--background-color-light-shadowed-transparent: #1b1b1bcc;
+	--background-color-grey: var(--jade-surface);
+	--background-color-hover: var(--jade-surface);
+
+	/* --- Origine: unread / favourite rows ---------------------------------- */
+	--unread-article-background-color: var(--jade-unread-bg);
+	--unread-article-background-color-hover: var(--jade-unread-bg-hover);
+	--unread-article-border-color: var(--jade-green);
+	--favorite-article-background-color: var(--jade-favorite-bg);
+	--favorite-article-background-color-hover: var(--jade-favorite-bg-hover);
+	--favorite-article-border-color: var(--jade-gold);
+
+	/* --- Origine: contrast / primary buttons / selected rows --------------- */
+	--contrast-background-color: var(--jade-green);
+	--contrast-background-color-gradient: var(--jade-green-active);
+	--contrast-background-color-hover: var(--jade-green-hover);
+	--contrast-background-color-active: var(--jade-green-active);
+	--contrast-border-color: var(--jade-green);
+	--contrast-border-color-active: var(--jade-green);
+	--contrast-background-font-color: var(--jade-ink);
+
+	/* --- Origine: attention (destructive) buttons -------------------------- */
+	--attention-background-color-gradient1: var(--jade-red);
+	--attention-background-color-gradient2: var(--jade-red);
+	--attention-background-color-gradient1-hover: var(--jade-red-bright);
+	--attention-background-color-gradient2-hover: var(--jade-red);
+	--attention-background-color-active: var(--jade-red);
+	--attention-border-color: var(--jade-red);
+
+	/* --- Origine: empty / error feeds -------------------------------------- */
+	--empty-feed-color: var(--jade-gold);
+	--error-feed-color: var(--jade-red-bright);
+
+	/* --- Origine: alerts and notifications --------------------------------- */
+	--alert-warn-background-color: var(--jade-warn-bg);
+	--alert-warn-font-color: var(--jade-gold-bright);
+	--alert-warn-border-color: var(--jade-gold);
+	--alert-success-background-color: var(--jade-success-bg);
+	--alert-success-font-color: var(--jade-green);
+	--alert-success-border-color: var(--jade-green);
+	--alert-error-background-color: var(--jade-error-bg);
+	--alert-error-font-color: var(--jade-red-bright);
+	/* FreshRSS spells this variable "boder" - keep the typo */
+	--alert-error-boder-color: var(--jade-red-bright);
+
+	--notification-good-background-color: var(--jade-success-bg);
+	--notification-good-border-color: var(--jade-green);
+	--notification-good-font-color: var(--jade-green);
+	--notification-bad-background-color: var(--jade-error-bg);
+	--notification-bad-font-color: var(--jade-red-bright);
+	--notification-bad-border-color: var(--jade-red-bright);
+	--notification-close-background-color-hover: var(--jade-border);
+
+	/* --- Origine: text ----------------------------------------------------- */
+	--font-color: var(--jade-fg);
+	--font-color-grey: var(--jade-muted);
+	--font-color-light-shadowed: var(--jade-slate);
+	/* ink, not light: every fill that uses this is green/gold/red and bright */
+	--font-color-light: var(--jade-ink);
+
+	--text-shadow-color: var(--jade-bg);
+	--text-shadow-color-dark: var(--jade-ink);
+	--box-shadow-color: #0b0b0b99;
+	--box-shadow-color-inset: var(--jade-bg);
+
+	--font-color-link: var(--jade-green);
+	--font-color-link-hover: var(--jade-green-hover);
+
+	/* --- Origine: borders and focus ---------------------------------------- */
+	--border-color: var(--jade-border);
+	--border-color-shadow-side: var(--jade-surface);
+	--frss-border-color: var(--jade-border);
+	--form-element-font-color-focus: var(--jade-green);
+	--form-element-border-color-focus: var(--jade-green);
+	--form-element-focus-box-shadow-color-inset: #7fd88f33;
+	--form-element-border-color-invalid: var(--jade-red-bright);
+	--form-element-invalid-box-shadow-color-inset: #da483966;
+
+	/* --- base-theme/frss.css variables (newer components) ------------------ */
+	--frss-font-color-dark: var(--jade-fg);
+	--frss-font-color-grey-dark: var(--jade-muted);
+	--frss-font-color-grey-light: var(--jade-slate);
+	--frss-font-color-light: var(--jade-ink);
+	--frss-font-color-disabled: var(--jade-dim);
+	--frss-background-color-error-transparent: #ff7b6a40;
+	--frss-font-color-error: var(--jade-red-bright);
+	--frss-background-color: var(--jade-bg);
+	--frss-background-color-transparent: #1b1b1bcc;
+	--frss-background-color-middle: var(--jade-surface);
+	--frss-background-color-dark: var(--jade-border);
+	--frss-border-color-error: var(--jade-red-bright);
+	--frss-switch-accent-color: var(--jade-green);
+	--frss-dragdrop-color: var(--jade-green);
+	--frss-dragdrop-color-transparent: #7fd88f33;
+	--frss-noThumbnailImage-background-color: var(--jade-border);
+	--frss-darken-background-hover-transparent: #0b0b0b66;
+	--frss-modal-background-color-transparent: #0b0b0ba3;
+	--frss-box-shadow-color-transparent: #0b0b0b66;
+	--frss-scrollbar-handle: #c2c2c233;
+	--frss-scrollbar-handle-hover: #c2c2c266;
+	--frss-scrollbar-track: #c2c2c20d;
+	--frss-scrollbar-track-hover: #c2c2c214;
+}
+
+/* === Selector fixes ======================================================== */
+
+/* Header sits on the raised surface, like nav_menu, instead of surface grey. */
+.header {
+	background-color: var(--background-color-light-shadowed);
+}
+
+/* Buttons are #262626; give hover one more step of separation (#323232). Rows
+   keep using --background-color-hover so hovering a headline stays subtle. */
+.btn:hover {
+	background-color: var(--jade-border);
+}
+
+/* Origine hard-codes white on the active pagination item; it sits on green. */
+.pagination .item.active {
+	color: var(--font-color-light);
+}
+
+/* Icons are #666 SVG files (img.icon). Lift them on the dark page, then put
+   them back to ink on the bright green/gold fills. */
+img.icon {
+	filter: brightness(1.4);
+}
+
+.btn-important .icon,
+.btn-important:hover .icon,
+.tree-folder-items > .item.active .icon,
+.dropdown-menu > .item:hover > a > .icon,
+.dropdown-menu .item.dropdown-section .item:hover .icon,
+.box.category:not([data-unread="0"]) .box-title .icon {
+	filter: brightness(0);
+}
+
+.btn.active .icon,
+.btn:active .icon,
+#toggle-search.active > .icon {
+	filter: brightness(1.6);
+}
+
+.spinner {
+	filter: invert(1) brightness(2);
+}
+
+/* Origine's darkMode_auto block adds a few hard-coded greys of its own with
+   higher specificity than the plain selectors above; neutralise them so the
+   theme looks the same whether darkMode is "no" or "auto". */
+:root.darkMode_auto .nav_menu {
+	background-color: var(--background-color-light-shadowed);
+}
+
+:root.darkMode_auto .nav_menu .btn {
+	color: var(--font-color-grey);
+}
+
+:root.darkMode_auto .nav_menu .btn:hover {
+	color: var(--font-color-grey);
+}
+
+:root.darkMode_auto .nav_menu .btn.active,
+:root.darkMode_auto .nav_menu .btn:active,
+:root.darkMode_auto .dropdown-target:target ~ .btn.dropdown-toggle {
+	background: var(--background-color-grey);
+}
+
+:root.darkMode_auto .dropdown-menu {
+	background-color: var(--background-color-light);
+}
+
+:root.darkMode_auto .header {
+	background-color: var(--background-color-light-shadowed);
+}
+
+:root.darkMode_auto .btn.active .icon,
+:root.darkMode_auto .btn:active .icon {
+	filter: brightness(1.6);
+}

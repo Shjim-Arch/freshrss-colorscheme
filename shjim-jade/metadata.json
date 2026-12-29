@@ -1,0 +1,8 @@
+{
+	"name": "shjim-jade",
+	"author": "Shjim-Arch",
+	"description": "shjim-jade palette: jade #7fd88f on #1b1b1b, ink text on bright fills.",
+	"version": 0.1,
+	"files": ["_frss.css", "../Origine/origine.css", "shjim-jade.css"],
+	"theme-color": {"dark": "#1b1b1b", "light": "#1b1b1b"}
+}
